@@ -3,9 +3,12 @@
 **[GammaDim](https://github.com/aswinroshanrajendran/GammaDim), the flicker-free screen dimmer for Windows, rewritten in Rust.**
 Same features, same look, same settings file. A 10× smaller download and about 5× less memory.
 
+[![Latest release](https://img.shields.io/github/v/release/aswinroshanrajendran/GammaDim-rs)](../../releases/latest)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
 ![Rust](https://img.shields.io/badge/Rust-2024-orange)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**[Download GammaDim.exe (Rust)](https://github.com/aswinroshanrajendran/GammaDim-rs/releases/latest/download/GammaDim.exe)** · [Install](#install) · [Main GammaDim repo](https://github.com/aswinroshanrajendran/GammaDim)
 
 GammaDim makes your Windows screen darker than the lowest brightness setting. It lowers the
 graphics driver's **gamma ramp** instead of putting a dark see-through window over the screen,
@@ -54,6 +57,19 @@ Everything the Python version has, with the same behaviour and wording:
 It uses the same settings file (`%APPDATA%\GammaDim\settings.json`) as the Python version, so your
 level and schedule carry over. The two versions share a lock, so only one runs at a time, and
 whichever you start last becomes the one *Start with Windows* launches.
+
+## Install
+
+1. Download **`GammaDim.exe`** from the [latest release](../../releases/latest).
+2. Move it somewhere permanent, for example `C:\Tools\GammaDim.exe` (not your Downloads folder).
+3. Double-click it. A round icon appears in the system tray, next to the clock (it may be under the **^** arrow).
+
+> **"Windows protected your PC"?** GammaDim isn't digitally signed, so SmartScreen warns about it
+> the first time. Click **More info**, then **Run anyway**. Each release is built by GitHub Actions
+> from this source code and comes with a `GammaDim.exe.sha256` file, so you can check it:
+> `Get-FileHash .\GammaDim.exe -Algorithm SHA256`. Or [build it yourself](#build).
+
+If you already use the Python GammaDim, quit it first: they share a lock, so only one runs at a time.
 
 ## Build
 
